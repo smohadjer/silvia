@@ -1,6 +1,6 @@
 {
 	"name": "silviamohadjer.de",
-	"version": "0.4.0",
+	"version": "0.4.1",
 	"description": "Website for Silvia Mohadjer",
 	"repository": {
 		"type": "git",
@@ -22,15 +22,15 @@
 		"start-prod": "npm run build & npm run server -- public 3001"
 	},
 	"devDependencies": {
-		"@types/nodemailer": "^8.0.1",
-		"build": "git://github.com/smohadjer/build.git#semver:^2.0.15"
+		"@types/nodemailer": "^8.0.2",
+		"build": "github:smohadjer/build#semver:^2.0.15"
 	},
 	"dependencies": {
-		"hamburgers": "0.9.3",
-		"helpers": "git+https://github.com/smohadjer/helpers.git",
-		"nodemailer": "^9.0.5"
+		"hamburgers": "^1.2.1",
+		"helpers": "github:smohadjer/helpers",
+		"nodemailer": "^10.0.10"
 	},
 	"engines": {
-		"node": ">=18.15.0"
+		"node": ">=20.0.0"
 	}
 }
