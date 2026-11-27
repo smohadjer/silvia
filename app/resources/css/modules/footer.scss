@@ -8,11 +8,10 @@ footer {
 		padding: 15px 20px;
 	}
 
-	@media (min-width: 1240px) {
-		max-width: 1200px;
+	@media (min-width: 1024px) {
 		margin-left: auto;
 		margin-right: auto;
-		padding: 15px 0 25px;
+		padding: 15px 2rem 25px;
 	}
 
 	a {

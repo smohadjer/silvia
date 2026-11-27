@@ -8,10 +8,8 @@ article {
 		margin-right: 20px;
 	}
 
-	@media (min-width: 1240px) {
-		max-width: 1200px;
-		margin-left: auto;
-		margin-right: auto;
+	@media (min-width: 1024px) {
+		margin-inline: 2rem;
 	}
 
 	&:last-of-type {

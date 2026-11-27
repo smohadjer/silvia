@@ -125,6 +125,10 @@ form {
         display: grid;
         grid-template-columns: 205px auto;
 
+        .insurance-options__choices {
+          margin-top: 0;
+        }
+
         .insurance-options__label {
           margin-bottom: 0;
           min-width: 200px;

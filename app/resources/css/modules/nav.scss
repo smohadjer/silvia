@@ -14,14 +14,12 @@ nav {
 		font-size: 1em;
 		display: block;
 		margin-right: 20px;
-		padding: 10px 0 50px;
+		padding: 0.5rem 0 2rem;
 		width: auto;
 	}
 
-	@media (min-width: 1240px) {
-		max-width: 1200px;
-		margin-left: auto;
-		margin-right: auto;
+	@media (min-width: 1024px) {
+		margin-right: 2rem;
 	}
 
 	ul {

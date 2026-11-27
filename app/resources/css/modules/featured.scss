@@ -1,6 +1,5 @@
 .featured {
 	width: 100%;
-	max-width: 1600px;
 	margin: 1em auto;
 	overflow: hidden;
 	background: #eee;
@@ -15,7 +14,7 @@
 	}
 
 	img {
-		width: 108%;
+		width: 100%;
 		vertical-align: top;
 
 		@media (min-width: 1024px) {
@@ -24,10 +23,6 @@
 
 		@media (min-width: 1280px) {
 			margin-top: -15%;
-		}
-
-		@media (min-width: 1600px) {
-			margin-top: -20%;
 		}
 	}
 

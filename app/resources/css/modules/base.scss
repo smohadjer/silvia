@@ -2,13 +2,22 @@ body {
 	margin: 0;
 	font: normal normal 1em/1em arial, verdana, sans-serif;
 
-	@media (min-width: 768px) {
-		background: #fff;
-	}
-
-	@media (min-width: 1240px) {
+	@media (min-width: 1024px) {
 		font-size: 1.1em;
 		line-height: 1.5em;
+	}
+
+	@media (min-width: 1600px) {
+		background: #ccc;
+	}
+}
+
+@media (min-width: 1600px) {
+	#overall-wrapper {
+		background: #fff;
+		max-width: 1600px;
+		margin-left: auto;
+		margin-right: auto;
 	}
 }
 
