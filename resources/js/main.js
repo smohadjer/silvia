@@ -106,22 +106,31 @@
         submitButton.disabled = true;
         contactFormStatus.hidden = true;
         contactFormError.hidden = true;
+        var errorMessage = "Die Nachricht konnte nicht gesendet werden.";
         try {
           var response = await fetch(contactForm.action, {
             method: contactForm.method,
             body: new URLSearchParams(new FormData(contactForm)),
             headers: { Accept: "application/json" }
           });
-          var result = await response.json();
-          if (!response.ok) {
-            throw new Error(result.error || "Die Nachricht konnte nicht gesendet werden.");
+          if (response.status === 429) {
+            errorMessage = "Zu viele Anfragen. Bitte versuchen Sie es in einigen Minuten erneut.";
+          }
+          var result = await response.json().catch(function() {
+            return null;
+          });
+          if (!response.ok || !result || typeof result.message !== "string") {
+            if (!response.ok && result && typeof result.error === "string" && result.error.trim()) {
+              errorMessage = result.error;
+            }
+            throw new Error(errorMessage);
           }
           contactForm.hidden = true;
           contactFormStatus.textContent = result.message || "Ihre Nachricht wurde erfolgreich gesendet.";
           contactFormStatus.hidden = false;
           contactFormStatus.focus();
-        } catch (error) {
-          contactFormError.textContent = error.message || "Die Nachricht konnte nicht gesendet werden.";
+        } catch (e) {
+          contactFormError.textContent = errorMessage;
           contactFormError.hidden = false;
           contactFormError.focus();
           submitButton.disabled = false;
