@@ -6,7 +6,7 @@ type ContactPayload = {
   company_website?: unknown;
   first_name?: unknown;
   last_name?: unknown;
-  birthday?: unknown;
+  age?: unknown;
   email?: unknown;
   phone?: unknown;
   insurance?: unknown;
@@ -53,12 +53,13 @@ export default async function handler(req: Request, res: Response) {
 
   const firstName = getString(payload.first_name, 100);
   const lastName = getString(payload.last_name, 100);
-  const birthday = getString(payload.birthday, 10);
+  const age = typeof payload.age === 'string' ? payload.age.trim() : payload.age;
   const email = getString(payload.email, 254).toLowerCase();
   const phone = getString(payload.phone, 60);
   const insurance = getString(payload.insurance, 20);
   const message = getString(payload.message, 5000);
   const privacyAccepted = payload.privacy === true || payload.privacy === 'true';
+  const numericAge = typeof age === 'string' || typeof age === 'number' ? Number(age) : NaN;
   const insuranceLabels: Record<string, string> = {
     gesetzlich: 'Gesetzlich versichert',
     privat: 'Privat versichert',
@@ -69,6 +70,11 @@ export default async function handler(req: Request, res: Response) {
     return res.status(400).json({
       error: 'Bitte füllen Sie alle Pflichtfelder korrekt aus.'
     });
+  }
+
+  if (age !== undefined && age !== '' &&
+      (!Number.isInteger(numericAge) || numericAge < 18 || numericAge > 120)) {
+    return res.status(400).json({ error: 'Bitte geben Sie ein Alter zwischen 18 und 120 Jahren an.' });
   }
 
   const user = process.env.email_username;
@@ -90,7 +96,7 @@ export default async function handler(req: Request, res: Response) {
   const text = [
     `Vorname: ${firstName}`,
     `Nachname: ${lastName}`,
-    `Geburtsdatum: ${birthday || 'Nicht angegeben'}`,
+    `Alter: ${age === undefined || age === '' ? 'Nicht angegeben' : numericAge}`,
     `E-Mail: ${email}`,
     `Telefon: ${phone || 'Nicht angegeben'}`,
     `Krankenversicherung: ${insuranceLabels[insurance]}`,
